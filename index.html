@@ -78,6 +78,12 @@ h1.titulo{color:var(--brand);font-family:var(--serif);font-weight:800;font-size:
 .vazio{color:var(--muted);padding:28px 0}
 .rodape{color:var(--muted);font-size:.82rem;max-width:62ch;margin-top:44px}
 @media (max-width:560px){.lojas{grid-template-columns:1fr}.loja{min-height:150px}.item{grid-template-columns:88px 1fr;gap:16px}.pic{width:88px;height:88px;border-radius:22px;font-size:2rem}.buy{grid-column:1/-1;text-align:center}.drop,.drop-btn{width:100%}.menu{width:100%}}
+
+/* Botão flutuante: voltar ao topo */
+.topo-btn{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top,0px));z-index:20;font:inherit;font-weight:700;font-size:.95rem;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 55%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid color-mix(in srgb,var(--brand) 70%,transparent);border-radius:999px;padding:13px 20px;cursor:pointer;box-shadow:0 8px 24px rgba(31,27,61,.28);opacity:0;transform:translate(-50%,-12px);pointer-events:none;white-space:nowrap;transition:opacity .2s,transform .2s,filter .15s}
+.topo-btn.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.topo-btn:hover{background:color-mix(in srgb,var(--brand) 85%,transparent)}
+@media (prefers-reduced-motion:reduce){.topo-btn{transition:none}}
 </style>
 </head>
 <body class="home">
@@ -118,6 +124,7 @@ h1.titulo{color:var(--brand);font-family:var(--serif);font-weight:800;font-size:
   <p class="rodape">A CN Shop pode receber uma comissão pelas compras feitas pelos links, sem custo extra para você. Os preços são consultados nas lojas e podem mudar a qualquer momento: confirme o valor na página do produto antes de comprar.</p>
 
 </main>
+<button type="button" class="topo-btn" id="topoBtn" aria-label="Voltar ao topo da página">↑ Voltar ao topo</button>
 <script>
 // ============ EDITE AQUI SEUS PRODUTOS ============
 // loja = "shopee" ou "amazon"
@@ -361,6 +368,16 @@ function rota(){
 }
 window.addEventListener("hashchange",rota);
 rota();
+// Botão "Voltar ao topo": aparece depois de rolar a tela
+const topoBtn=$("topoBtn");
+const atualizaTopo=()=>topoBtn.classList.toggle("show", window.scrollY>300);
+window.addEventListener("scroll",atualizaTopo,{passive:true});
+window.addEventListener("hashchange",atualizaTopo);
+topoBtn.addEventListener("click",()=>{
+  const calmo=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({top:0,behavior:calmo?"auto":"smooth"});
+});
+atualizaTopo();
 </script>
 </body>
 </html>
