@@ -84,6 +84,7 @@ h1.titulo{color:var(--brand);font-family:var(--serif);font-weight:800;font-size:
 .topo-btn.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .topo-btn:hover{background:color-mix(in srgb,var(--brand) 85%,transparent)}
 @media (prefers-reduced-motion:reduce){.topo-btn{transition:none}}
+@media (max-width:560px){.topo-btn{top:calc(env(safe-area-inset-top,0px) + 64px)}}
 </style>
 </head>
 <body class="home">
